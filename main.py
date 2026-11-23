@@ -16,6 +16,12 @@ def main():
 
     dt = 0.0
 
+    updatable = pygame.sprite.Group()
+
+    drawable  = pygame.sprite.Group()
+
+    Player.containers = (updatable, drawable)
+
     player_1 = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
 
 
@@ -25,8 +31,8 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill((0, 0, 0))
-        player_1.draw(screen)
-        player_1.update(dt)
+        drawable.draw(screen)
+        updatable.update(dt)
         pygame.display.flip()
 
 
