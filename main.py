@@ -31,7 +31,8 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill((0, 0, 0))
-        drawable.draw(screen)
+        for sprite in drawable:
+            sprite.draw(screen)
         updatable.update(dt)
         pygame.display.flip()
 
